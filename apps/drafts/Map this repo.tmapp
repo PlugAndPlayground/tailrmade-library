@@ -1,0 +1,3110 @@
+{
+  "id": "Default/Map this repo",
+  "location": "Default",
+  "name": "Map this repo",
+  "access": "private",
+  "graphData": {
+    "version": 12,
+    "graphSettings": {
+      "showExecutionVisualisation": true,
+      "viewportCenterPosition": {
+        "x": -776,
+        "y": 3682
+      },
+      "viewportScale": 0.093,
+      "defaultUISurfaceNodeId": "ai-node-28",
+      "theme": {
+        "mode": "dark"
+      }
+    },
+    "overlay": {
+      "dashboard": {
+        "visible": true,
+        "fullscreen": false,
+        "maximized": false,
+        "widthPercentage": 55,
+        "locked": false
+      }
+    },
+    "nodes": [
+      {
+        "id": "ai-node-1",
+        "name": "Start here",
+        "type": "texteditor2",
+        "x": 0,
+        "y": 0,
+        "width": 400,
+        "height": 400,
+        "socketArray": [
+          {
+            "socketType": "in",
+            "name": "Markdown",
+            "dataType": "{\"class\":\"StringType\"}",
+            "data": "**Map this repo**\n\n1. Repo, Depth and **Map it** feed the first section: the button asks GitHub for the repo.\n2. Its answer starts three more requests (file tree, languages, contributors). A bad name or failure points them at the free rate_limit address instead.\n3. Functions turn the answers into Mermaid text, and **Draw with Pele** renders it to SVG with the package loaded by **Load Pele**.\n4. The HTML nodes show the SVGs on the page, coloured by the app theme through --pele-* CSS variables.",
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "Background color",
+            "dataType": "{\"class\":\"ColorType\"}",
+            "data": {
+              "r": 245,
+              "g": 245,
+              "b": 245,
+              "a": 1
+            },
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "Auto height",
+            "dataType": "{\"class\":\"BooleanType\"}",
+            "data": false,
+            "visible": false
+          },
+          {
+            "socketType": "out",
+            "name": "Plain",
+            "dataType": "{\"class\":\"StringType\"}",
+            "visible": false
+          },
+          {
+            "socketType": "out",
+            "name": "Markdown",
+            "dataType": "{\"class\":\"StringType\"}",
+            "visible": false
+          },
+          {
+            "socketType": "out",
+            "name": "HTML",
+            "dataType": "{\"class\":\"CodeType\"}",
+            "visible": false
+          },
+          {
+            "socketType": "out",
+            "name": "ReactUI",
+            "dataType": "{\"class\":\"DeferredReactType\"}"
+          }
+        ],
+        "updateBehaviour": {
+          "load": true,
+          "update": true,
+          "interval": false
+        }
+      },
+      {
+        "id": "ai-node-2",
+        "name": "App theme",
+        "type": "theme",
+        "x": 0,
+        "y": 920,
+        "width": 160,
+        "height": 160,
+        "socketArray": [
+          {
+            "socketType": "in",
+            "name": "Preset",
+            "dataType": "{\"class\":\"EnumType\",\"type\":{\"options\":[{\"text\":\"Keep app setting\"},{\"text\":\"tailrmade\"},{\"text\":\"cloud\"},{\"text\":\"bauhaus\"},{\"text\":\"newsprint\"},{\"text\":\"terminal\"},{\"text\":\"neon\"}],\"showAsButtons\":false}}",
+            "data": "Keep app setting"
+          },
+          {
+            "socketType": "in",
+            "name": "Mode",
+            "dataType": "{\"class\":\"EnumType\",\"type\":{\"options\":[{\"text\":\"Keep app setting\"},{\"text\":\"light\"},{\"text\":\"dark\"},{\"text\":\"system\"}],\"showAsButtons\":false}}",
+            "data": "Keep app setting"
+          },
+          {
+            "socketType": "in",
+            "name": "Overrides",
+            "dataType": "{\"class\":\"JSONType\"}",
+            "data": {}
+          },
+          {
+            "socketType": "out",
+            "name": "Theme",
+            "dataType": "{\"class\":\"JSONType\"}"
+          },
+          {
+            "socketType": "out",
+            "name": "Warnings",
+            "dataType": "{\"class\":\"ArrayType\"}"
+          }
+        ],
+        "updateBehaviour": {
+          "load": true,
+          "update": true,
+          "interval": false
+        },
+        "comment": "Keeps the app's saved theme. The diagrams follow it through CSS variables."
+      },
+      {
+        "id": "ai-node-3",
+        "name": "Repo",
+        "type": "widgettextfield",
+        "x": 0,
+        "y": 1600,
+        "width": 220,
+        "height": 120,
+        "socketArray": [
+          {
+            "socketType": "in",
+            "name": "Initial Value",
+            "dataType": "{\"class\":\"StringType\"}",
+            "data": "PlugAndPlayground/tailrmade",
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "Label",
+            "dataType": "{\"class\":\"StringType\"}",
+            "data": "Repo",
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "Placeholder",
+            "dataType": "{\"class\":\"StringType\"}",
+            "data": "owner/repo or github.com link",
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "Helper Text",
+            "dataType": "{\"class\":\"StringType\"}",
+            "data": "owner/repo or a github.com link",
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "Type",
+            "dataType": "{\"class\":\"EnumType\",\"type\":{\"options\":[{\"text\":\"text\"},{\"text\":\"password\"}],\"showAsButtons\":true}}",
+            "data": "text",
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "Multiline",
+            "dataType": "{\"class\":\"BooleanType\"}",
+            "data": false,
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "Rows",
+            "dataType": "{\"class\":\"NumberType\",\"type\":{\"round\":true,\"minValue\":1,\"maxValue\":10,\"stepSize\":0.01,\"showDetails\":false,\"presetValues\":[]}}",
+            "data": 3,
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "Max Length",
+            "dataType": "{\"class\":\"NumberType\",\"type\":{\"round\":true,\"minValue\":0,\"maxValue\":1000,\"stepSize\":0.01,\"showDetails\":false,\"presetValues\":[]}}",
+            "data": 0,
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "Required",
+            "dataType": "{\"class\":\"BooleanType\"}",
+            "data": false,
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "Commit",
+            "dataType": "{\"class\":\"EnumType\",\"type\":{\"options\":[{\"text\":\"While typing\"},{\"text\":\"Rate limited\"},{\"text\":\"After pause\"},{\"text\":\"Enter or blur\"}],\"showAsButtons\":true}}",
+            "data": "While typing",
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "Commit Delay",
+            "dataType": "{\"class\":\"NumberType\",\"type\":{\"round\":true,\"minValue\":0,\"maxValue\":5000,\"stepSize\":0.01,\"showDetails\":false,\"presetValues\":[]}}",
+            "data": 400,
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "Color",
+            "dataType": "{\"class\":\"EnumType\",\"type\":{\"options\":[{\"text\":\"primary\"},{\"text\":\"secondary\"},{\"text\":\"success\"},{\"text\":\"error\"},{\"text\":\"info\"},{\"text\":\"warning\"}],\"showAsButtons\":true}}",
+            "data": "primary",
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "Size",
+            "dataType": "{\"class\":\"EnumType\",\"type\":{\"options\":[{\"text\":\"Inherit\"},{\"text\":\"XS\"},{\"text\":\"S\"},{\"text\":\"M\"},{\"text\":\"L\"},{\"text\":\"XL\"}],\"showAsButtons\":true}}",
+            "data": "Inherit",
+            "visible": false
+          },
+          {
+            "socketType": "out",
+            "name": "Out",
+            "dataType": "{\"class\":\"StringType\"}"
+          },
+          {
+            "socketType": "out",
+            "name": "ReactUI",
+            "dataType": "{\"class\":\"DeferredReactType\"}"
+          }
+        ],
+        "updateBehaviour": {
+          "load": true,
+          "update": true,
+          "interval": false
+        }
+      },
+      {
+        "id": "ai-node-4",
+        "name": "Depth",
+        "type": "widgetslider",
+        "x": 0,
+        "y": 1800,
+        "width": 200,
+        "height": 104,
+        "socketArray": [
+          {
+            "socketType": "in",
+            "name": "Initial Value",
+            "dataType": "{\"class\":\"NumberType\"}",
+            "data": 2,
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "Min",
+            "dataType": "{\"class\":\"NumberType\"}",
+            "data": 1,
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "Max",
+            "dataType": "{\"class\":\"NumberType\"}",
+            "data": 3,
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "Decimals",
+            "dataType": "{\"class\":\"NumberType\",\"type\":{\"round\":true,\"minValue\":0,\"maxValue\":10,\"stepSize\":0.01,\"showDetails\":false,\"presetValues\":[]}}",
+            "data": 0,
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "Label",
+            "dataType": "{\"class\":\"StringType\"}",
+            "data": "Folder depth: {{value}}",
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "Commit",
+            "dataType": "{\"class\":\"EnumType\",\"type\":{\"options\":[{\"text\":\"While dragging\"},{\"text\":\"On release\"}],\"showAsButtons\":true}}",
+            "data": "While dragging",
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "Color",
+            "dataType": "{\"class\":\"EnumType\",\"type\":{\"options\":[{\"text\":\"primary\"},{\"text\":\"secondary\"},{\"text\":\"success\"},{\"text\":\"error\"},{\"text\":\"info\"},{\"text\":\"warning\"}],\"showAsButtons\":true}}",
+            "data": "primary",
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "Size",
+            "dataType": "{\"class\":\"EnumType\",\"type\":{\"options\":[{\"text\":\"Inherit\"},{\"text\":\"XS\"},{\"text\":\"S\"},{\"text\":\"M\"},{\"text\":\"L\"},{\"text\":\"XL\"}],\"showAsButtons\":true}}",
+            "data": "Inherit",
+            "visible": false
+          },
+          {
+            "socketType": "out",
+            "name": "Out",
+            "dataType": "{\"class\":\"NumberType\"}"
+          },
+          {
+            "socketType": "out",
+            "name": "ReactUI",
+            "dataType": "{\"class\":\"DeferredReactType\"}"
+          }
+        ],
+        "updateBehaviour": {
+          "load": true,
+          "update": true,
+          "interval": false
+        },
+        "version": 3
+      },
+      {
+        "id": "ai-node-5",
+        "name": "Map it",
+        "type": "widgetbutton",
+        "x": 0,
+        "y": 1984,
+        "width": 200,
+        "height": 104,
+        "socketArray": [
+          {
+            "socketType": "in",
+            "name": "Off value",
+            "dataType": "{\"class\":\"AnyType\"}",
+            "data": 0,
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "On value",
+            "dataType": "{\"class\":\"AnyType\"}",
+            "data": 1,
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "Label",
+            "dataType": "{\"class\":\"StringType\"}",
+            "data": "Map it",
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "Variant",
+            "dataType": "{\"class\":\"EnumType\",\"type\":{\"options\":[{\"text\":\"Inherit\"},{\"text\":\"contained\"},{\"text\":\"outlined\"},{\"text\":\"text\"}],\"showAsButtons\":true}}",
+            "data": "Inherit",
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "Color",
+            "dataType": "{\"class\":\"EnumType\",\"type\":{\"options\":[{\"text\":\"primary\"},{\"text\":\"secondary\"},{\"text\":\"success\"},{\"text\":\"error\"},{\"text\":\"info\"},{\"text\":\"warning\"}],\"showAsButtons\":true}}",
+            "data": "primary",
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "Disabled",
+            "dataType": "{\"class\":\"BooleanType\"}",
+            "data": false,
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "Size",
+            "dataType": "{\"class\":\"EnumType\",\"type\":{\"options\":[{\"text\":\"Inherit\"},{\"text\":\"XS\"},{\"text\":\"S\"},{\"text\":\"M\"},{\"text\":\"L\"},{\"text\":\"XL\"}],\"showAsButtons\":true}}",
+            "data": "Inherit",
+            "visible": false
+          },
+          {
+            "socketType": "out",
+            "name": "Out",
+            "dataType": "{\"class\":\"AnyType\"}"
+          },
+          {
+            "socketType": "out",
+            "name": "ReactUI",
+            "dataType": "{\"class\":\"DeferredReactType\"}"
+          }
+        ],
+        "updateBehaviour": {
+          "load": true,
+          "update": true,
+          "interval": false
+        },
+        "version": 3
+      },
+      {
+        "id": "ai-node-6",
+        "name": "Repo address",
+        "type": "customfunction",
+        "x": 360,
+        "y": 1600,
+        "width": 160,
+        "height": 88,
+        "socketArray": [
+          {
+            "socketType": "in",
+            "name": "Code",
+            "dataType": "{\"class\":\"CodeType\"}",
+            "data": "(text) => {\n  const s = String(text || '').trim().replace(/\\/+$/, '').replace(/\\.git$/i, '');\n  const m = s.match(/^(?:https?:\\/\\/)?(?:www\\.)?github\\.com\\/([A-Za-z0-9-]+)\\/([A-Za-z0-9._-]+)/i) ||\n    s.match(/^([A-Za-z0-9-]+)\\/([A-Za-z0-9._-]+)$/);\n  if (!m || m[2] === '.' || m[2] === '..') return 'https://api.github.com/rate_limit';\n  return 'https://api.github.com/repos/' + m[1] + '/' + m[2];\n}\n",
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "Main Thread",
+            "dataType": "{\"class\":\"BooleanType\"}",
+            "data": false,
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "text",
+            "dataType": "{\"class\":\"StringType\"}"
+          },
+          {
+            "socketType": "out",
+            "name": "OutData",
+            "dataType": "{\"class\":\"StringType\"}"
+          },
+          {
+            "socketType": "out",
+            "name": "Code",
+            "dataType": "{\"class\":\"CodeType\"}",
+            "visible": false
+          }
+        ],
+        "updateBehaviour": {
+          "load": true,
+          "update": true,
+          "interval": false
+        },
+        "version": 3,
+        "comment": "Accepts owner/repo or any github.com link. A name that isn't a repo gets the free rate_limit address, so it costs nothing and the page can say so."
+      },
+      {
+        "id": "ai-node-7",
+        "name": "Get the repo",
+        "type": "httpnode",
+        "x": 820,
+        "y": 2688,
+        "width": 160,
+        "height": 184,
+        "socketArray": [
+          {
+            "socketType": "in",
+            "name": "URL",
+            "dataType": "{\"class\":\"StringType\"}"
+          },
+          {
+            "socketType": "in",
+            "name": "Headers",
+            "dataType": "{\"class\":\"JSONType\"}",
+            "data": {}
+          },
+          {
+            "socketType": "in",
+            "name": "Method",
+            "dataType": "{\"class\":\"EnumType\",\"type\":{\"options\":[{\"text\":\"Get\",\"value\":\"Get\"},{\"text\":\"Post\",\"value\":\"Post\"},{\"text\":\"Put\",\"value\":\"Put\"},{\"text\":\"Patch\",\"value\":\"Patch\"},{\"text\":\"Delete\",\"value\":\"Delete\"}],\"showAsButtons\":true}}",
+            "data": "Get"
+          },
+          {
+            "socketType": "in",
+            "name": "Body",
+            "dataType": "{\"class\":\"JSONType\"}",
+            "data": {},
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "Send Through Companion",
+            "dataType": "{\"class\":\"BooleanType\"}",
+            "data": false
+          },
+          {
+            "socketType": "trigger",
+            "name": "Trigger 1",
+            "dataType": "{\"class\":\"TriggerType\"}"
+          },
+          {
+            "socketType": "out",
+            "name": "Content",
+            "dataType": "{\"class\":\"JSONType\"}"
+          }
+        ],
+        "updateBehaviour": {
+          "load": false,
+          "update": false,
+          "interval": false
+        },
+        "comment": "Only the Map it button sends this: GitHub allows 60 requests an hour without signing in."
+      },
+      {
+        "id": "ai-node-8",
+        "name": "Tree address",
+        "type": "customfunction",
+        "x": 1425,
+        "y": 2688,
+        "width": 160,
+        "height": 88,
+        "socketArray": [
+          {
+            "socketType": "in",
+            "name": "Code",
+            "dataType": "{\"class\":\"CodeType\"}",
+            "data": "(meta) => {\n  if (!meta || !meta.full_name || !meta.default_branch) return 'https://api.github.com/rate_limit';\n  return 'https://api.github.com/repos/' + meta.full_name + '/git/trees/' + encodeURIComponent(meta.default_branch) + '?recursive=1';\n}\n",
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "Main Thread",
+            "dataType": "{\"class\":\"BooleanType\"}",
+            "data": false,
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "meta",
+            "dataType": "{\"class\":\"JSONType\"}"
+          },
+          {
+            "socketType": "out",
+            "name": "OutData",
+            "dataType": "{\"class\":\"StringType\"}"
+          },
+          {
+            "socketType": "out",
+            "name": "Code",
+            "dataType": "{\"class\":\"CodeType\"}",
+            "visible": false
+          }
+        ],
+        "updateBehaviour": {
+          "load": true,
+          "update": true,
+          "interval": false
+        },
+        "version": 3,
+        "comment": "Without a repo answer this asks for the free rate_limit address, because an HTTP node always sends."
+      },
+      {
+        "id": "ai-node-10",
+        "name": "Languages address",
+        "type": "customfunction",
+        "x": 1425,
+        "y": 2856,
+        "width": 160,
+        "height": 88,
+        "socketArray": [
+          {
+            "socketType": "in",
+            "name": "Code",
+            "dataType": "{\"class\":\"CodeType\"}",
+            "data": "(meta) => {\n  if (!meta || !meta.full_name || !meta.default_branch) return 'https://api.github.com/rate_limit';\n  return 'https://api.github.com/repos/' + meta.full_name + '/languages';\n}\n",
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "Main Thread",
+            "dataType": "{\"class\":\"BooleanType\"}",
+            "data": false,
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "meta",
+            "dataType": "{\"class\":\"JSONType\"}"
+          },
+          {
+            "socketType": "out",
+            "name": "OutData",
+            "dataType": "{\"class\":\"StringType\"}"
+          },
+          {
+            "socketType": "out",
+            "name": "Code",
+            "dataType": "{\"class\":\"CodeType\"}",
+            "visible": false
+          }
+        ],
+        "updateBehaviour": {
+          "load": true,
+          "update": true,
+          "interval": false
+        },
+        "version": 3
+      },
+      {
+        "id": "ai-node-12",
+        "name": "Contributors address",
+        "type": "customfunction",
+        "x": 1425,
+        "y": 3024,
+        "width": 160,
+        "height": 88,
+        "socketArray": [
+          {
+            "socketType": "in",
+            "name": "Code",
+            "dataType": "{\"class\":\"CodeType\"}",
+            "data": "(meta) => {\n  if (!meta || !meta.full_name || !meta.default_branch) return 'https://api.github.com/rate_limit';\n  return 'https://api.github.com/repos/' + meta.full_name + '/contributors?per_page=10';\n}\n",
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "Main Thread",
+            "dataType": "{\"class\":\"BooleanType\"}",
+            "data": false,
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "meta",
+            "dataType": "{\"class\":\"JSONType\"}"
+          },
+          {
+            "socketType": "out",
+            "name": "OutData",
+            "dataType": "{\"class\":\"StringType\"}"
+          },
+          {
+            "socketType": "out",
+            "name": "Code",
+            "dataType": "{\"class\":\"CodeType\"}",
+            "visible": false
+          }
+        ],
+        "updateBehaviour": {
+          "load": true,
+          "update": true,
+          "interval": false
+        },
+        "version": 3
+      },
+      {
+        "id": "ai-node-9",
+        "name": "Get the file tree",
+        "type": "httpnode",
+        "x": 1725,
+        "y": 2688,
+        "width": 160,
+        "height": 160,
+        "socketArray": [
+          {
+            "socketType": "in",
+            "name": "URL",
+            "dataType": "{\"class\":\"StringType\"}"
+          },
+          {
+            "socketType": "in",
+            "name": "Headers",
+            "dataType": "{\"class\":\"JSONType\"}",
+            "data": {}
+          },
+          {
+            "socketType": "in",
+            "name": "Method",
+            "dataType": "{\"class\":\"EnumType\",\"type\":{\"options\":[{\"text\":\"Get\",\"value\":\"Get\"},{\"text\":\"Post\",\"value\":\"Post\"},{\"text\":\"Put\",\"value\":\"Put\"},{\"text\":\"Patch\",\"value\":\"Patch\"},{\"text\":\"Delete\",\"value\":\"Delete\"}],\"showAsButtons\":true}}",
+            "data": "Get"
+          },
+          {
+            "socketType": "in",
+            "name": "Body",
+            "dataType": "{\"class\":\"JSONType\"}",
+            "data": {},
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "Send Through Companion",
+            "dataType": "{\"class\":\"BooleanType\"}",
+            "data": false
+          },
+          {
+            "socketType": "out",
+            "name": "Content",
+            "dataType": "{\"class\":\"JSONType\"}"
+          }
+        ],
+        "updateBehaviour": {
+          "load": false,
+          "update": true,
+          "interval": false
+        }
+      },
+      {
+        "id": "ai-node-11",
+        "name": "Get the languages",
+        "type": "httpnode",
+        "x": 1725,
+        "y": 2928,
+        "width": 160,
+        "height": 160,
+        "socketArray": [
+          {
+            "socketType": "in",
+            "name": "URL",
+            "dataType": "{\"class\":\"StringType\"}"
+          },
+          {
+            "socketType": "in",
+            "name": "Headers",
+            "dataType": "{\"class\":\"JSONType\"}",
+            "data": {}
+          },
+          {
+            "socketType": "in",
+            "name": "Method",
+            "dataType": "{\"class\":\"EnumType\",\"type\":{\"options\":[{\"text\":\"Get\",\"value\":\"Get\"},{\"text\":\"Post\",\"value\":\"Post\"},{\"text\":\"Put\",\"value\":\"Put\"},{\"text\":\"Patch\",\"value\":\"Patch\"},{\"text\":\"Delete\",\"value\":\"Delete\"}],\"showAsButtons\":true}}",
+            "data": "Get"
+          },
+          {
+            "socketType": "in",
+            "name": "Body",
+            "dataType": "{\"class\":\"JSONType\"}",
+            "data": {},
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "Send Through Companion",
+            "dataType": "{\"class\":\"BooleanType\"}",
+            "data": false
+          },
+          {
+            "socketType": "out",
+            "name": "Content",
+            "dataType": "{\"class\":\"JSONType\"}"
+          }
+        ],
+        "updateBehaviour": {
+          "load": false,
+          "update": true,
+          "interval": false
+        }
+      },
+      {
+        "id": "ai-node-13",
+        "name": "Get the contributors",
+        "type": "httpnode",
+        "x": 1725,
+        "y": 3168,
+        "width": 160,
+        "height": 160,
+        "socketArray": [
+          {
+            "socketType": "in",
+            "name": "URL",
+            "dataType": "{\"class\":\"StringType\"}"
+          },
+          {
+            "socketType": "in",
+            "name": "Headers",
+            "dataType": "{\"class\":\"JSONType\"}",
+            "data": {}
+          },
+          {
+            "socketType": "in",
+            "name": "Method",
+            "dataType": "{\"class\":\"EnumType\",\"type\":{\"options\":[{\"text\":\"Get\",\"value\":\"Get\"},{\"text\":\"Post\",\"value\":\"Post\"},{\"text\":\"Put\",\"value\":\"Put\"},{\"text\":\"Patch\",\"value\":\"Patch\"},{\"text\":\"Delete\",\"value\":\"Delete\"}],\"showAsButtons\":true}}",
+            "data": "Get"
+          },
+          {
+            "socketType": "in",
+            "name": "Body",
+            "dataType": "{\"class\":\"JSONType\"}",
+            "data": {},
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "Send Through Companion",
+            "dataType": "{\"class\":\"BooleanType\"}",
+            "data": false
+          },
+          {
+            "socketType": "out",
+            "name": "Content",
+            "dataType": "{\"class\":\"JSONType\"}"
+          }
+        ],
+        "updateBehaviour": {
+          "load": false,
+          "update": true,
+          "interval": false
+        }
+      },
+      {
+        "id": "ai-node-14",
+        "name": "Rate limit address",
+        "type": "constant_string",
+        "x": 820,
+        "y": 2952,
+        "width": 465,
+        "height": 55,
+        "socketArray": [
+          {
+            "socketType": "in",
+            "name": "String",
+            "dataType": "{\"class\":\"StringType\"}",
+            "data": "https://api.github.com/rate_limit"
+          },
+          {
+            "socketType": "out",
+            "name": "String",
+            "dataType": "{\"class\":\"StringType\"}"
+          }
+        ],
+        "updateBehaviour": {
+          "load": true,
+          "update": true,
+          "interval": false
+        },
+        "comment": "A constant with no inputs, so this request and the page text after it run on open. Nodes after the button-only repo request don't run on open otherwise."
+      },
+      {
+        "id": "ai-node-15",
+        "name": "Check the rate limit",
+        "type": "httpnode",
+        "x": 1425,
+        "y": 3192,
+        "width": 160,
+        "height": 184,
+        "socketArray": [
+          {
+            "socketType": "in",
+            "name": "URL",
+            "dataType": "{\"class\":\"StringType\"}"
+          },
+          {
+            "socketType": "in",
+            "name": "Headers",
+            "dataType": "{\"class\":\"JSONType\"}",
+            "data": {}
+          },
+          {
+            "socketType": "in",
+            "name": "Method",
+            "dataType": "{\"class\":\"EnumType\",\"type\":{\"options\":[{\"text\":\"Get\",\"value\":\"Get\"},{\"text\":\"Post\",\"value\":\"Post\"},{\"text\":\"Put\",\"value\":\"Put\"},{\"text\":\"Patch\",\"value\":\"Patch\"},{\"text\":\"Delete\",\"value\":\"Delete\"}],\"showAsButtons\":true}}",
+            "data": "Get"
+          },
+          {
+            "socketType": "in",
+            "name": "Body",
+            "dataType": "{\"class\":\"JSONType\"}",
+            "data": {},
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "Send Through Companion",
+            "dataType": "{\"class\":\"BooleanType\"}",
+            "data": false
+          },
+          {
+            "socketType": "trigger",
+            "name": "Trigger 1",
+            "dataType": "{\"class\":\"TriggerType\",\"type\":{\"triggerType\":\"always\",\"customFunctionString\":\"\",\"showDetails\":false}}"
+          },
+          {
+            "socketType": "out",
+            "name": "Content",
+            "dataType": "{\"class\":\"JSONType\"}"
+          }
+        ],
+        "updateBehaviour": {
+          "load": true,
+          "update": true,
+          "interval": false
+        },
+        "comment": "Runs on open and after every repo answer; asking for the limit doesn't count against it. The repo request can't read GitHub's x-ratelimit headers, so the reset time comes from here."
+      },
+      {
+        "id": "ai-node-16",
+        "name": "Status message",
+        "type": "customfunction",
+        "x": 2185,
+        "y": 3976,
+        "width": 160,
+        "height": 112,
+        "socketArray": [
+          {
+            "socketType": "in",
+            "name": "Code",
+            "dataType": "{\"class\":\"CodeType\"}",
+            "data": "(meta, limit) => {\n  const rate = limit && limit.rate;\n  const esc = (t) => String(t).replace(/[\\\\`*_{}\\[\\]()#+\\-.!<>|~]/g, '\\\\$&');\n  const msg = meta && typeof meta.message === 'string' ? meta.message : '';\n  if (meta && meta.full_name) return ' ';\n  if (meta && (meta.resources || meta.rate)) return '[That isn\\'t a repo name.]{.error} Type it as owner/repo, like PlugAndPlayground/tailrmade, or paste a github.com link.';\n  if (/rate limit/i.test(msg)) {\n    if (rate && rate.reset) {\n      const mins = Math.max(1, Math.ceil((rate.reset * 1000 - Date.now()) / 60000));\n      const at = new Date(rate.reset * 1000).toISOString().slice(11, 16);\n      return '[GitHub\\'s hourly limit is used up.]{.error} It allows 60 requests an hour without signing in. It resets in about ' + mins + (mins === 1 ? ' minute' : ' minutes') + ', at ' + at + ' UTC.';\n    }\n    return '[GitHub\\'s hourly limit is used up.]{.error} It allows 60 requests an hour without signing in. Try again within the hour.';\n  }\n  if (/not found/i.test(msg)) return '[GitHub has no public repo with that name.]{.error} Check the spelling. Private repos can\\'t be mapped without signing in.';\n  if (msg) return '[GitHub said: ' + esc(msg) + ']{.error}';\n  return 'Type a repo and press **Map it**.';\n}\n",
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "Main Thread",
+            "dataType": "{\"class\":\"BooleanType\"}",
+            "data": false,
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "meta",
+            "dataType": "{\"class\":\"JSONType\"}"
+          },
+          {
+            "socketType": "in",
+            "name": "limit",
+            "dataType": "{\"class\":\"JSONType\"}"
+          },
+          {
+            "socketType": "out",
+            "name": "OutData",
+            "dataType": "{\"class\":\"StringType\"}"
+          },
+          {
+            "socketType": "out",
+            "name": "Code",
+            "dataType": "{\"class\":\"CodeType\"}",
+            "visible": false
+          }
+        ],
+        "updateBehaviour": {
+          "load": true,
+          "update": true,
+          "interval": false
+        },
+        "version": 3
+      },
+      {
+        "id": "ai-node-18",
+        "name": "Header text",
+        "type": "customfunction",
+        "x": 2185,
+        "y": 4168,
+        "width": 160,
+        "height": 112,
+        "socketArray": [
+          {
+            "socketType": "in",
+            "name": "Code",
+            "dataType": "{\"class\":\"CodeType\"}",
+            "data": "(meta, limit) => {\n  const rate = limit && limit.rate;\n  const left = rate && typeof rate.remaining === 'number'\n    ? rate.remaining + ' of ' + rate.limit + ' GitHub requests left this hour; each map uses 4.' : 'GitHub allows 60 requests an hour; each map uses 4.';\n  if (!meta || !meta.full_name) return '## Map this repo\\nSee a GitHub repo\\'s folders, languages and contributors as diagrams.\\n' + left;\n  const esc = (t) => String(t).replace(/[\\\\`*_{}\\[\\]()#+\\-.!<>|~]/g, '\\\\$&').replace(/\\s+/g, ' ');\n  const group = (n) => String(n).replace(/\\B(?=(\\d{3})+(?!\\d))/g, ',');\n  const stars = meta.stargazers_count || 0;\n  return '## ' + esc(meta.full_name) + '\\n' + (meta.description ? esc(meta.description) : '*No description*') +\n    '\\n★ ' + group(stars) + (stars === 1 ? ' star' : ' stars') + ' · default branch ' + esc(meta.default_branch) + '\\n' + left;\n}\n",
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "Main Thread",
+            "dataType": "{\"class\":\"BooleanType\"}",
+            "data": false,
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "meta",
+            "dataType": "{\"class\":\"JSONType\"}"
+          },
+          {
+            "socketType": "in",
+            "name": "limit",
+            "dataType": "{\"class\":\"JSONType\"}"
+          },
+          {
+            "socketType": "out",
+            "name": "OutData",
+            "dataType": "{\"class\":\"StringType\"}"
+          },
+          {
+            "socketType": "out",
+            "name": "Code",
+            "dataType": "{\"class\":\"CodeType\"}",
+            "visible": false
+          }
+        ],
+        "updateBehaviour": {
+          "load": true,
+          "update": true,
+          "interval": false
+        },
+        "version": 3,
+        "comment": "Built from GitHub's answer, not the text field, so the header never names a repo that wasn't mapped."
+      },
+      {
+        "id": "ai-node-20",
+        "name": "Structure diagram",
+        "type": "customfunction",
+        "x": 2185,
+        "y": 4360,
+        "width": 160,
+        "height": 136,
+        "socketArray": [
+          {
+            "socketType": "in",
+            "name": "Code",
+            "dataType": "{\"class\":\"CodeType\"}",
+            "data": "(tree, meta, depth) => {\n  if (!meta || !meta.full_name) return { text: '', note: 'Press Map it to draw the folders.' };\n  if (!tree || !Array.isArray(tree.tree) || String(tree.url || '').toLowerCase().indexOf('/repos/' + meta.full_name.toLowerCase() + '/') < 0) {\n    const m = tree && tree.message ? String(tree.message) : '';\n    return { repo: meta.full_name, text: '', note: /empty/i.test(m) ? 'This repo is empty.' : 'GitHub didn\\'t send the file tree.' };\n  }\n  const D = Math.max(1, Math.min(3, Math.round(depth || 2)));\n  const MAX = 40, PER = 8;\n  const mk = (name) => ({ name: name, files: 0, kids: {} });\n  const root = mk(meta.name);\n  tree.tree.forEach((e) => {\n    if (e.type !== 'blob') return;\n    const dirs = e.path.split('/').slice(0, -1);\n    if (dirs.some((p) => p.charAt(0) === '.' || p === 'node_modules')) return;\n    root.files++;\n    let n = root;\n    for (let i = 0; i < dirs.length && i < D; i++) {\n      n = n.kids[dirs[i]] || (n.kids[dirs[i]] = mk(dirs[i]));\n      n.files++;\n    }\n  });\n  const group = (n) => String(n).replace(/\\B(?=(\\d{3})+(?!\\d))/g, ',');\n  const label = (t) => '\"' + String(t).replace(/\"/g, '\\'') + '\"';\n  const lines = ['flowchart LR'];\n  let count = 0;\n  const id = () => 'f' + (count++);\n  root.id = id();\n  lines.push('  ' + root.id + '[' + label(root.name + ' (' + group(root.files) + ')') + ']');\n  const queue = [root];\n  while (queue.length) {\n    const p = queue.shift();\n    const kids = Object.keys(p.kids).map((k) => p.kids[k])\n      .sort((a, b) => b.files - a.files || (a.name < b.name ? -1 : 1));\n    if (!kids.length || count >= MAX) continue;\n    const room = Math.min(PER, MAX - count);\n    const shown = kids.length > room ? kids.slice(0, Math.max(0, room - 1)) : kids;\n    shown.forEach((k) => {\n      k.id = id();\n      lines.push('  ' + p.id + ' --> ' + k.id + '[' + label(k.name + ' (' + group(k.files) + ')') + ']');\n      queue.push(k);\n    });\n    const rest = kids.slice(shown.length);\n    if (rest.length) {\n      const files = rest.reduce((s, k) => s + k.files, 0);\n      lines.push('  ' + p.id + ' --> ' + id() + '[' + label('+' + rest.length + ' more (' + group(files) + ')') + ']');\n    }\n  }\n  if (tree.truncated) {\n    lines.push('  ' + root.id + ' -.- n0[' + label('Too large to map fully: GitHub sent only part of the file tree') + ']');\n    lines.push('  classDef note stroke-dasharray:4 4');\n    lines.push('  class n0 note');\n  }\n  return { repo: meta.full_name, text: lines.join('\\n'), note: '' };\n}\n",
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "Main Thread",
+            "dataType": "{\"class\":\"BooleanType\"}",
+            "data": true,
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "tree",
+            "dataType": "{\"class\":\"JSONType\"}"
+          },
+          {
+            "socketType": "in",
+            "name": "meta",
+            "dataType": "{\"class\":\"JSONType\"}"
+          },
+          {
+            "socketType": "in",
+            "name": "depth",
+            "dataType": "{\"class\":\"NumberType\"}"
+          },
+          {
+            "socketType": "out",
+            "name": "OutData",
+            "dataType": "{\"class\":\"JSONType\"}"
+          },
+          {
+            "socketType": "out",
+            "name": "Code",
+            "dataType": "{\"class\":\"CodeType\"}",
+            "visible": false
+          }
+        ],
+        "updateBehaviour": {
+          "load": true,
+          "update": true,
+          "interval": false
+        },
+        "version": 3,
+        "comment": "Keeps the chart readable: at most 40 boxes, 8 folders per parent, the rest in a +N more box. Ids are f0, f1… and real names go in quoted labels. Main Thread because a big repo's tree (microsoft/vscode: 8.5 MB, 26k files) never finishes in the sandbox; counting it here takes milliseconds."
+      },
+      {
+        "id": "ai-node-21",
+        "name": "Languages pie",
+        "type": "customfunction",
+        "x": 2185,
+        "y": 4576,
+        "width": 160,
+        "height": 112,
+        "socketArray": [
+          {
+            "socketType": "in",
+            "name": "Code",
+            "dataType": "{\"class\":\"CodeType\"}",
+            "data": "(langs, meta) => {\n  if (!meta || !meta.full_name) return { text: '', note: 'Press Map it to see the languages.' };\n  const all = Object.keys(langs || {}).filter((k) => typeof langs[k] === 'number' && langs[k] > 0)\n    .map((k) => [k, langs[k]]).sort((a, b) => b[1] - a[1]);\n  if (!all.length) return { text: '', note: 'GitHub lists no languages for this repo.' };\n  const top = all.slice(0, 6);\n  const other = all.slice(6).reduce((s, e) => s + e[1], 0);\n  if (other > 0) top.push(['Other', other]);\n  const q = (t) => '\"' + String(t).replace(/\"/g, '\\'') + '\"';\n  return { text: 'pie\\n  title Languages (bytes of code)\\n' + top.map((e) => '  ' + q(e[0]) + ' : ' + e[1]).join('\\n'), note: '' };\n}\n",
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "Main Thread",
+            "dataType": "{\"class\":\"BooleanType\"}",
+            "data": false,
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "langs",
+            "dataType": "{\"class\":\"JSONType\"}"
+          },
+          {
+            "socketType": "in",
+            "name": "meta",
+            "dataType": "{\"class\":\"JSONType\"}"
+          },
+          {
+            "socketType": "out",
+            "name": "OutData",
+            "dataType": "{\"class\":\"JSONType\"}"
+          },
+          {
+            "socketType": "out",
+            "name": "Code",
+            "dataType": "{\"class\":\"CodeType\"}",
+            "visible": false
+          }
+        ],
+        "updateBehaviour": {
+          "load": true,
+          "update": true,
+          "interval": false
+        },
+        "version": 3,
+        "comment": "Top 6 languages by bytes of code, the rest as Other."
+      },
+      {
+        "id": "ai-node-22",
+        "name": "Contributors pie",
+        "type": "customfunction",
+        "x": 2185,
+        "y": 4768,
+        "width": 160,
+        "height": 112,
+        "socketArray": [
+          {
+            "socketType": "in",
+            "name": "Code",
+            "dataType": "{\"class\":\"CodeType\"}",
+            "data": "(people, meta) => {\n  if (!meta || !meta.full_name) return { text: '', note: 'Press Map it to see the contributors.' };\n  const list = Array.isArray(people) ? people.filter((p) => p && p.login && p.contributions > 0).slice(0, 10) : [];\n  if (!list.length) return { text: '', note: 'GitHub lists no contributors for this repo.' };\n  const q = (t) => '\"' + String(t).replace(/\"/g, '\\'') + '\"';\n  return { text: 'pie\\n  title Top contributors (commits)\\n' + list.map((p) => '  ' + q(p.login) + ' : ' + p.contributions).join('\\n'), note: '' };\n}\n",
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "Main Thread",
+            "dataType": "{\"class\":\"BooleanType\"}",
+            "data": false,
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "people",
+            "dataType": "{\"class\":\"JSONType\"}"
+          },
+          {
+            "socketType": "in",
+            "name": "meta",
+            "dataType": "{\"class\":\"JSONType\"}"
+          },
+          {
+            "socketType": "out",
+            "name": "OutData",
+            "dataType": "{\"class\":\"JSONType\"}"
+          },
+          {
+            "socketType": "out",
+            "name": "Code",
+            "dataType": "{\"class\":\"CodeType\"}",
+            "visible": false
+          }
+        ],
+        "updateBehaviour": {
+          "load": true,
+          "update": true,
+          "interval": false
+        },
+        "version": 3,
+        "comment": "Commits by the top 10 contributors GitHub lists."
+      },
+      {
+        "id": "ai-node-23",
+        "name": "Load Pele",
+        "type": "loadnpm",
+        "x": 2645,
+        "y": 5480,
+        "width": 160,
+        "height": 88,
+        "socketArray": [
+          {
+            "socketType": "in",
+            "name": "Package Name",
+            "dataType": "{\"class\":\"StringType\"}",
+            "data": "pele@1.13.0"
+          },
+          {
+            "socketType": "out",
+            "name": "NpmPackage",
+            "dataType": "{\"class\":\"AnyType\"}"
+          }
+        ],
+        "updateBehaviour": {
+          "load": true,
+          "update": false,
+          "interval": false
+        },
+        "version": 6,
+        "comment": "Loads Pele 1.13.0 (MIT, pele.run) from esm.run on open; pinned so it can't change under the app. This will be replaced by a Pele node later."
+      },
+      {
+        "id": "ai-node-24",
+        "name": "Draw with Pele",
+        "type": "customfunction",
+        "x": 2945,
+        "y": 5480,
+        "width": 160,
+        "height": 184,
+        "socketArray": [
+          {
+            "socketType": "in",
+            "name": "Code",
+            "dataType": "{\"class\":\"CodeType\"}",
+            "data": "(pele, meta, structure, languages, contributors) => {\n  // A big tree takes seconds to count, so don't show the last repo's folders or the opening note meanwhile.\n  // Parameters are constants on the main thread, so the stand-in goes in a new variable.\n  const folders = meta && meta.full_name && (!structure || structure.repo !== meta.full_name)\n    ? { text: '', note: 'Counting the folders…' } : structure;\n  const draw = (d, wait) => {\n    if (!d || !d.text) return Promise.resolve({ svg: '', note: (d && d.note) || wait });\n    if (!pele || typeof pele.render !== 'function') return Promise.resolve({ svg: '', note: 'Pele is still loading.' });\n    return Promise.resolve().then(() => pele.render(d.text))\n      .then((r) => ({ svg: r && r.svg ? r.svg : '', note: r && r.svg ? '' : 'Pele drew nothing.' }))\n      .catch((e) => ({ svg: '', note: 'Could not draw this diagram: ' + (e && e.message ? e.message : e) }));\n  };\n  return Promise.all([draw(folders, 'Press Map it to draw the folders.'), draw(languages, 'Press Map it to see the languages.'), draw(contributors, 'Press Map it to see the contributors.')])\n    .then((r) => ({ structure: r[0], languages: r[1], contributors: r[2] }));\n}\n",
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "Main Thread",
+            "dataType": "{\"class\":\"BooleanType\"}",
+            "data": true,
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "pele",
+            "dataType": "{\"class\":\"NumberType\"}"
+          },
+          {
+            "socketType": "in",
+            "name": "meta",
+            "dataType": "{\"class\":\"JSONType\"}"
+          },
+          {
+            "socketType": "in",
+            "name": "structure",
+            "dataType": "{\"class\":\"NumberType\"}"
+          },
+          {
+            "socketType": "in",
+            "name": "languages",
+            "dataType": "{\"class\":\"NumberType\"}"
+          },
+          {
+            "socketType": "in",
+            "name": "contributors",
+            "dataType": "{\"class\":\"NumberType\"}"
+          },
+          {
+            "socketType": "out",
+            "name": "OutData",
+            "dataType": "{\"class\":\"JSONType\"}"
+          },
+          {
+            "socketType": "out",
+            "name": "Code",
+            "dataType": "{\"class\":\"CodeType\"}",
+            "visible": false
+          }
+        ],
+        "updateBehaviour": {
+          "load": true,
+          "update": true,
+          "interval": false
+        },
+        "version": 3,
+        "comment": "Main Thread because the Pele module holds functions, which can't go to the sandbox. render(text) returns { svg, width, height, … }; it is synchronous in 1.13.0 but wrapped in a promise in case that changes."
+      },
+      {
+        "id": "ai-node-17",
+        "name": "Status",
+        "type": "text",
+        "x": 3405,
+        "y": 6264,
+        "width": 240,
+        "height": 80,
+        "socketArray": [
+          {
+            "socketType": "in",
+            "name": "Content",
+            "dataType": "{\"class\":\"StringType\"}"
+          },
+          {
+            "socketType": "in",
+            "name": "Variant",
+            "dataType": "{\"class\":\"EnumType\",\"type\":{\"options\":[{\"text\":\"display\",\"value\":\"display\"},{\"text\":\"h1\",\"value\":\"h1\"},{\"text\":\"h2\",\"value\":\"h2\"},{\"text\":\"h3\",\"value\":\"h3\"},{\"text\":\"body\",\"value\":\"body\"},{\"text\":\"caption\",\"value\":\"caption\"},{\"text\":\"label\",\"value\":\"label\"},{\"text\":\"stat\",\"value\":\"stat\"}],\"showAsButtons\":false}}",
+            "data": "body",
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "Tone",
+            "dataType": "{\"class\":\"EnumType\",\"type\":{\"options\":[{\"text\":\"default\",\"value\":\"default\"},{\"text\":\"muted\",\"value\":\"muted\"},{\"text\":\"primary\",\"value\":\"primary\"},{\"text\":\"secondary\",\"value\":\"secondary\"},{\"text\":\"success\",\"value\":\"success\"},{\"text\":\"warning\",\"value\":\"warning\"},{\"text\":\"error\",\"value\":\"error\"}],\"showAsButtons\":false}}",
+            "data": "default",
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "Alignment",
+            "dataType": "{\"class\":\"EnumType\",\"type\":{\"options\":[{\"text\":\"left\",\"value\":\"left\"},{\"text\":\"center\",\"value\":\"center\"},{\"text\":\"right\",\"value\":\"right\"},{\"text\":\"justify\",\"value\":\"justify\"}],\"showAsButtons\":false}}",
+            "data": "left",
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "Custom styles",
+            "dataType": "{\"class\":\"JSONType\"}",
+            "data": {},
+            "visible": false
+          },
+          {
+            "socketType": "out",
+            "name": "Output",
+            "dataType": "{\"class\":\"StringType\"}"
+          },
+          {
+            "socketType": "out",
+            "name": "ReactUI",
+            "dataType": "{\"class\":\"DeferredReactType\"}"
+          }
+        ],
+        "updateBehaviour": {
+          "load": true,
+          "update": true,
+          "interval": false
+        }
+      },
+      {
+        "id": "ai-node-19",
+        "name": "Header",
+        "type": "text",
+        "x": 3405,
+        "y": 6424,
+        "width": 240,
+        "height": 80,
+        "socketArray": [
+          {
+            "socketType": "in",
+            "name": "Content",
+            "dataType": "{\"class\":\"StringType\"}"
+          },
+          {
+            "socketType": "in",
+            "name": "Variant",
+            "dataType": "{\"class\":\"EnumType\",\"type\":{\"options\":[{\"text\":\"display\",\"value\":\"display\"},{\"text\":\"h1\",\"value\":\"h1\"},{\"text\":\"h2\",\"value\":\"h2\"},{\"text\":\"h3\",\"value\":\"h3\"},{\"text\":\"body\",\"value\":\"body\"},{\"text\":\"caption\",\"value\":\"caption\"},{\"text\":\"label\",\"value\":\"label\"},{\"text\":\"stat\",\"value\":\"stat\"}],\"showAsButtons\":false}}",
+            "data": "body",
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "Tone",
+            "dataType": "{\"class\":\"EnumType\",\"type\":{\"options\":[{\"text\":\"default\",\"value\":\"default\"},{\"text\":\"muted\",\"value\":\"muted\"},{\"text\":\"primary\",\"value\":\"primary\"},{\"text\":\"secondary\",\"value\":\"secondary\"},{\"text\":\"success\",\"value\":\"success\"},{\"text\":\"warning\",\"value\":\"warning\"},{\"text\":\"error\",\"value\":\"error\"}],\"showAsButtons\":false}}",
+            "data": "default",
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "Alignment",
+            "dataType": "{\"class\":\"EnumType\",\"type\":{\"options\":[{\"text\":\"left\",\"value\":\"left\"},{\"text\":\"center\",\"value\":\"center\"},{\"text\":\"right\",\"value\":\"right\"},{\"text\":\"justify\",\"value\":\"justify\"}],\"showAsButtons\":false}}",
+            "data": "left",
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "Custom styles",
+            "dataType": "{\"class\":\"JSONType\"}",
+            "data": {},
+            "visible": false
+          },
+          {
+            "socketType": "out",
+            "name": "Output",
+            "dataType": "{\"class\":\"StringType\"}"
+          },
+          {
+            "socketType": "out",
+            "name": "ReactUI",
+            "dataType": "{\"class\":\"DeferredReactType\"}"
+          }
+        ],
+        "updateBehaviour": {
+          "load": true,
+          "update": true,
+          "interval": false
+        }
+      },
+      {
+        "id": "ai-node-25",
+        "name": "Folders diagram",
+        "type": "htmlrenderer",
+        "x": 3405,
+        "y": 6584,
+        "width": 320,
+        "height": 180,
+        "socketArray": [
+          {
+            "socketType": "in",
+            "name": "Html",
+            "dataType": "{\"class\":\"HtmlType\"}",
+            "data": "<div class=\"pele w-full font-theme\" style=\"--pele-bg:var(--tm-paper);--pele-fg:var(--tm-foreground);--pele-muted:var(--tm-muted-foreground);--pele-line:var(--tm-muted-foreground);--pele-surface:var(--tm-background);--pele-surface-alt:var(--tm-paper);--pele-border:var(--tm-muted-foreground);--pele-accent:var(--tm-primary);--pele-font:var(--tm-font-family);--pele-radius:var(--tm-radius)\">\n{{#if structure.svg}}{{{structure.svg}}}{{else}}<p class=\"text-muted-foreground p-4\">{{structure.note}}</p>{{/if}}\n</div>",
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "Data",
+            "dataType": "{\"class\":\"AnyType\"}"
+          },
+          {
+            "socketType": "in",
+            "name": "Sanitize input",
+            "dataType": "{\"class\":\"BooleanType\"}",
+            "data": true,
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "Template Passthrough",
+            "dataType": "{\"class\":\"BooleanType\"}",
+            "data": false,
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "Templates",
+            "dataType": "{\"class\":\"JSONType\"}",
+            "data": {},
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "Background color",
+            "dataType": "{\"class\":\"ColorType\"}",
+            "data": {
+              "r": 245,
+              "g": 245,
+              "b": 245,
+              "a": 0
+            },
+            "visible": false
+          },
+          {
+            "socketType": "out",
+            "name": "Parsed Html",
+            "dataType": "{\"class\":\"HtmlType\"}"
+          },
+          {
+            "socketType": "out",
+            "name": "ReactUI",
+            "dataType": "{\"class\":\"DeferredReactType\"}"
+          }
+        ],
+        "updateBehaviour": {
+          "load": true,
+          "update": true,
+          "interval": false
+        },
+        "comment": "The --pele-* variables point at the app theme's --tm-* colours, so the SVG follows any preset and light/dark switch without redrawing."
+      },
+      {
+        "id": "ai-node-26",
+        "name": "Languages diagram",
+        "type": "htmlrenderer",
+        "x": 3405,
+        "y": 6844,
+        "width": 320,
+        "height": 180,
+        "socketArray": [
+          {
+            "socketType": "in",
+            "name": "Html",
+            "dataType": "{\"class\":\"HtmlType\"}",
+            "data": "<div class=\"pele w-full font-theme\" style=\"--pele-bg:var(--tm-paper);--pele-fg:var(--tm-foreground);--pele-muted:var(--tm-muted-foreground);--pele-line:var(--tm-muted-foreground);--pele-surface:var(--tm-background);--pele-surface-alt:var(--tm-paper);--pele-border:var(--tm-muted-foreground);--pele-accent:var(--tm-primary);--pele-font:var(--tm-font-family);--pele-radius:var(--tm-radius)\">\n{{#if languages.svg}}{{{languages.svg}}}{{else}}<p class=\"text-muted-foreground p-4\">{{languages.note}}</p>{{/if}}\n</div>",
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "Data",
+            "dataType": "{\"class\":\"AnyType\"}"
+          },
+          {
+            "socketType": "in",
+            "name": "Sanitize input",
+            "dataType": "{\"class\":\"BooleanType\"}",
+            "data": true,
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "Template Passthrough",
+            "dataType": "{\"class\":\"BooleanType\"}",
+            "data": false,
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "Templates",
+            "dataType": "{\"class\":\"JSONType\"}",
+            "data": {},
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "Background color",
+            "dataType": "{\"class\":\"ColorType\"}",
+            "data": {
+              "r": 245,
+              "g": 245,
+              "b": 245,
+              "a": 0
+            },
+            "visible": false
+          },
+          {
+            "socketType": "out",
+            "name": "Parsed Html",
+            "dataType": "{\"class\":\"HtmlType\"}"
+          },
+          {
+            "socketType": "out",
+            "name": "ReactUI",
+            "dataType": "{\"class\":\"DeferredReactType\"}"
+          }
+        ],
+        "updateBehaviour": {
+          "load": true,
+          "update": true,
+          "interval": false
+        },
+        "comment": "HTML because Pele's output is an SVG string; theming as in Folders diagram."
+      },
+      {
+        "id": "ai-node-27",
+        "name": "Contributors diagram",
+        "type": "htmlrenderer",
+        "x": 3405,
+        "y": 7104,
+        "width": 320,
+        "height": 180,
+        "socketArray": [
+          {
+            "socketType": "in",
+            "name": "Html",
+            "dataType": "{\"class\":\"HtmlType\"}",
+            "data": "<div class=\"pele w-full font-theme\" style=\"--pele-bg:var(--tm-paper);--pele-fg:var(--tm-foreground);--pele-muted:var(--tm-muted-foreground);--pele-line:var(--tm-muted-foreground);--pele-surface:var(--tm-background);--pele-surface-alt:var(--tm-paper);--pele-border:var(--tm-muted-foreground);--pele-accent:var(--tm-primary);--pele-font:var(--tm-font-family);--pele-radius:var(--tm-radius)\">\n{{#if contributors.svg}}{{{contributors.svg}}}{{else}}<p class=\"text-muted-foreground p-4\">{{contributors.note}}</p>{{/if}}\n</div>",
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "Data",
+            "dataType": "{\"class\":\"AnyType\"}"
+          },
+          {
+            "socketType": "in",
+            "name": "Sanitize input",
+            "dataType": "{\"class\":\"BooleanType\"}",
+            "data": true,
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "Template Passthrough",
+            "dataType": "{\"class\":\"BooleanType\"}",
+            "data": false,
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "Templates",
+            "dataType": "{\"class\":\"JSONType\"}",
+            "data": {},
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "Background color",
+            "dataType": "{\"class\":\"ColorType\"}",
+            "data": {
+              "r": 245,
+              "g": 245,
+              "b": 245,
+              "a": 0
+            },
+            "visible": false
+          },
+          {
+            "socketType": "out",
+            "name": "Parsed Html",
+            "dataType": "{\"class\":\"HtmlType\"}"
+          },
+          {
+            "socketType": "out",
+            "name": "ReactUI",
+            "dataType": "{\"class\":\"DeferredReactType\"}"
+          }
+        ],
+        "updateBehaviour": {
+          "load": true,
+          "update": true,
+          "interval": false
+        },
+        "comment": "HTML because Pele's output is an SVG string; theming as in Folders diagram."
+      },
+      {
+        "id": "ai-node-28",
+        "name": "Map this repo",
+        "type": "uisurfacenode",
+        "x": 6199,
+        "y": 4332,
+        "width": 300,
+        "height": 300,
+        "socketArray": [
+          {
+            "socketType": "in",
+            "name": "Layout JSON",
+            "dataType": "{\"class\":\"JSONType\"}",
+            "data": {
+              "version": 1,
+              "tree": {
+                "ROOT": {
+                  "type": {
+                    "resolvedName": "Container"
+                  },
+                  "displayName": "Container",
+                  "isCanvas": true,
+                  "props": {
+                    "flexDirection": "column",
+                    "alignItems": "stretch",
+                    "justifyContent": "flex-start",
+                    "background": {
+                      "r": 0,
+                      "g": 0,
+                      "b": 0,
+                      "a": 0
+                    },
+                    "color": "inherit",
+                    "width": "100%",
+                    "height": "auto",
+                    "padding": [
+                      24,
+                      24,
+                      24,
+                      24
+                    ],
+                    "minWidth": "80px",
+                    "minHeight": "50dvh",
+                    "maxWidth": "lg",
+                    "maxHeight": "unset",
+                    "gap": 16,
+                    "mobileBehavior": "row",
+                    "emphasis": "none",
+                    "tone": "neutral",
+                    "customStyles": {
+                      "@media (max-width: 600px)": {
+                        "padding": "8px"
+                      }
+                    }
+                  },
+                  "custom": {},
+                  "hidden": false,
+                  "nodes": [
+                    "GE1Hrswzlx",
+                    "OLwOa4x60T",
+                    "47qDW9r2y8",
+                    "MlnLKvuFpI",
+                    "DXQ4zwNI9a",
+                    "k0oiTHycFZ"
+                  ],
+                  "linkedNodes": {}
+                },
+                "GE1Hrswzlx": {
+                  "type": {
+                    "resolvedName": "Text"
+                  },
+                  "displayName": "Text",
+                  "isCanvas": false,
+                  "props": {
+                    "content": "Map this repo",
+                    "variant": "h1",
+                    "tone": "default",
+                    "alignment": "left",
+                    "customStyles": {}
+                  },
+                  "custom": {},
+                  "hidden": false,
+                  "parent": "ROOT",
+                  "nodes": [],
+                  "linkedNodes": {}
+                },
+                "OLwOa4x60T": {
+                  "type": {
+                    "resolvedName": "Container"
+                  },
+                  "displayName": "Container",
+                  "isCanvas": true,
+                  "props": {
+                    "flexDirection": "row",
+                    "alignItems": "center",
+                    "justifyContent": "flex-start",
+                    "width": "100%",
+                    "height": "auto",
+                    "padding": [
+                      16,
+                      16,
+                      16,
+                      16
+                    ],
+                    "minWidth": "48px",
+                    "minHeight": "unset",
+                    "maxWidth": "unset",
+                    "maxHeight": "unset",
+                    "gap": 16,
+                    "background": {
+                      "r": 0,
+                      "g": 0,
+                      "b": 0,
+                      "a": 0
+                    },
+                    "color": "inherit",
+                    "mobileBehavior": "column",
+                    "emphasis": "strong",
+                    "tone": "neutral",
+                    "customStyles": {}
+                  },
+                  "custom": {},
+                  "hidden": false,
+                  "parent": "ROOT",
+                  "nodes": [
+                    "4irnThDT1E",
+                    "BL2XxGqXHM",
+                    "QZSyBURIYi"
+                  ],
+                  "linkedNodes": {}
+                },
+                "4irnThDT1E": {
+                  "type": {
+                    "resolvedName": "DynamicWidget"
+                  },
+                  "displayName": "DynamicWidget",
+                  "isCanvas": false,
+                  "props": {
+                    "flexDirection": "column",
+                    "alignItems": "stretch",
+                    "justifyContent": "flex-start",
+                    "padding": [
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "background": {
+                      "r": 9,
+                      "g": 13,
+                      "b": 26,
+                      "a": 0
+                    },
+                    "color": "inherit",
+                    "width": "100%",
+                    "height": "auto",
+                    "minWidth": "48px",
+                    "minHeight": "unset",
+                    "maxWidth": "unset",
+                    "maxHeight": "unset",
+                    "showLabel": false,
+                    "collapsible": false,
+                    "collapsedByDefault": false,
+                    "heightMode": "hug",
+                    "id": "NODE_ai-node-3",
+                    "index": 0
+                  },
+                  "custom": {},
+                  "hidden": false,
+                  "parent": "OLwOa4x60T",
+                  "nodes": [],
+                  "linkedNodes": {}
+                },
+                "BL2XxGqXHM": {
+                  "type": {
+                    "resolvedName": "DynamicWidget"
+                  },
+                  "displayName": "DynamicWidget",
+                  "isCanvas": false,
+                  "props": {
+                    "flexDirection": "column",
+                    "alignItems": "stretch",
+                    "justifyContent": "flex-start",
+                    "padding": [
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "background": {
+                      "r": 9,
+                      "g": 13,
+                      "b": 26,
+                      "a": 0
+                    },
+                    "color": "inherit",
+                    "width": "200px",
+                    "height": "auto",
+                    "minWidth": "48px",
+                    "minHeight": "unset",
+                    "maxWidth": "unset",
+                    "maxHeight": "unset",
+                    "showLabel": false,
+                    "collapsible": false,
+                    "collapsedByDefault": false,
+                    "heightMode": "hug",
+                    "id": "NODE_ai-node-4",
+                    "index": 0
+                  },
+                  "custom": {},
+                  "hidden": false,
+                  "parent": "OLwOa4x60T",
+                  "nodes": [],
+                  "linkedNodes": {}
+                },
+                "QZSyBURIYi": {
+                  "type": {
+                    "resolvedName": "DynamicWidget"
+                  },
+                  "displayName": "DynamicWidget",
+                  "isCanvas": false,
+                  "props": {
+                    "flexDirection": "column",
+                    "alignItems": "stretch",
+                    "justifyContent": "flex-start",
+                    "padding": [
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "background": {
+                      "r": 9,
+                      "g": 13,
+                      "b": 26,
+                      "a": 0
+                    },
+                    "color": "inherit",
+                    "width": "140px",
+                    "height": "auto",
+                    "minWidth": "48px",
+                    "minHeight": "unset",
+                    "maxWidth": "unset",
+                    "maxHeight": "unset",
+                    "showLabel": false,
+                    "collapsible": false,
+                    "collapsedByDefault": false,
+                    "heightMode": "hug",
+                    "id": "NODE_ai-node-5",
+                    "index": 0
+                  },
+                  "custom": {},
+                  "hidden": false,
+                  "parent": "OLwOa4x60T",
+                  "nodes": [],
+                  "linkedNodes": {}
+                },
+                "47qDW9r2y8": {
+                  "type": {
+                    "resolvedName": "DynamicWidget"
+                  },
+                  "displayName": "DynamicWidget",
+                  "isCanvas": false,
+                  "props": {
+                    "flexDirection": "column",
+                    "alignItems": "stretch",
+                    "justifyContent": "flex-start",
+                    "padding": [
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "background": {
+                      "r": 0,
+                      "g": 0,
+                      "b": 0,
+                      "a": 0
+                    },
+                    "color": "inherit",
+                    "width": "100%",
+                    "height": "auto",
+                    "minWidth": "48px",
+                    "minHeight": "24px",
+                    "maxWidth": "unset",
+                    "maxHeight": "unset",
+                    "showLabel": false,
+                    "collapsible": false,
+                    "collapsedByDefault": false,
+                    "id": "NODE_ai-node-17",
+                    "index": 0
+                  },
+                  "custom": {},
+                  "hidden": false,
+                  "parent": "ROOT",
+                  "nodes": [],
+                  "linkedNodes": {}
+                },
+                "MlnLKvuFpI": {
+                  "type": {
+                    "resolvedName": "Container"
+                  },
+                  "displayName": "Container",
+                  "isCanvas": true,
+                  "props": {
+                    "flexDirection": "column",
+                    "alignItems": "stretch",
+                    "justifyContent": "flex-start",
+                    "width": "100%",
+                    "height": "auto",
+                    "padding": [
+                      16,
+                      16,
+                      16,
+                      16
+                    ],
+                    "minWidth": "48px",
+                    "minHeight": "unset",
+                    "maxWidth": "unset",
+                    "maxHeight": "unset",
+                    "gap": 4,
+                    "background": {
+                      "r": 0,
+                      "g": 0,
+                      "b": 0,
+                      "a": 0
+                    },
+                    "color": "inherit",
+                    "mobileBehavior": "column",
+                    "emphasis": "subtle",
+                    "tone": "primary",
+                    "customStyles": {}
+                  },
+                  "custom": {},
+                  "hidden": false,
+                  "parent": "ROOT",
+                  "nodes": [
+                    "vcQQBemQ9s"
+                  ],
+                  "linkedNodes": {}
+                },
+                "vcQQBemQ9s": {
+                  "type": {
+                    "resolvedName": "DynamicWidget"
+                  },
+                  "displayName": "DynamicWidget",
+                  "isCanvas": false,
+                  "props": {
+                    "flexDirection": "column",
+                    "alignItems": "stretch",
+                    "justifyContent": "flex-start",
+                    "padding": [
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "background": {
+                      "r": 0,
+                      "g": 0,
+                      "b": 0,
+                      "a": 0
+                    },
+                    "color": "inherit",
+                    "width": "100%",
+                    "height": "auto",
+                    "minWidth": "48px",
+                    "minHeight": "24px",
+                    "maxWidth": "unset",
+                    "maxHeight": "unset",
+                    "showLabel": false,
+                    "collapsible": false,
+                    "collapsedByDefault": false,
+                    "id": "NODE_ai-node-19",
+                    "index": 0
+                  },
+                  "custom": {},
+                  "hidden": false,
+                  "parent": "MlnLKvuFpI",
+                  "nodes": [],
+                  "linkedNodes": {}
+                },
+                "DXQ4zwNI9a": {
+                  "type": {
+                    "resolvedName": "Container"
+                  },
+                  "displayName": "Container",
+                  "isCanvas": true,
+                  "props": {
+                    "flexDirection": "column",
+                    "alignItems": "stretch",
+                    "justifyContent": "flex-start",
+                    "width": "100%",
+                    "height": "auto",
+                    "padding": [
+                      16,
+                      16,
+                      16,
+                      16
+                    ],
+                    "minWidth": "48px",
+                    "minHeight": "unset",
+                    "maxWidth": "unset",
+                    "maxHeight": "unset",
+                    "gap": 8,
+                    "background": {
+                      "r": 0,
+                      "g": 0,
+                      "b": 0,
+                      "a": 0
+                    },
+                    "color": "inherit",
+                    "mobileBehavior": "column",
+                    "emphasis": "strong",
+                    "tone": "neutral",
+                    "customStyles": {}
+                  },
+                  "custom": {},
+                  "hidden": false,
+                  "parent": "ROOT",
+                  "nodes": [
+                    "f7YTu7Twzd",
+                    "yp4WxwTLwv"
+                  ],
+                  "linkedNodes": {}
+                },
+                "f7YTu7Twzd": {
+                  "type": {
+                    "resolvedName": "Text"
+                  },
+                  "displayName": "Text",
+                  "isCanvas": false,
+                  "props": {
+                    "content": "Folders",
+                    "variant": "label",
+                    "tone": "muted",
+                    "alignment": "left",
+                    "customStyles": {}
+                  },
+                  "custom": {},
+                  "hidden": false,
+                  "parent": "DXQ4zwNI9a",
+                  "nodes": [],
+                  "linkedNodes": {}
+                },
+                "yp4WxwTLwv": {
+                  "type": {
+                    "resolvedName": "DynamicWidget"
+                  },
+                  "displayName": "DynamicWidget",
+                  "isCanvas": false,
+                  "props": {
+                    "flexDirection": "column",
+                    "alignItems": "stretch",
+                    "justifyContent": "flex-start",
+                    "padding": [
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "background": {
+                      "r": 245,
+                      "g": 245,
+                      "b": 245,
+                      "a": 0
+                    },
+                    "color": "inherit",
+                    "width": "100%",
+                    "height": "auto",
+                    "minWidth": "48px",
+                    "minHeight": "48px",
+                    "maxWidth": "unset",
+                    "maxHeight": "unset",
+                    "showLabel": false,
+                    "collapsible": false,
+                    "collapsedByDefault": false,
+                    "id": "NODE_ai-node-25",
+                    "index": 0
+                  },
+                  "custom": {},
+                  "hidden": false,
+                  "parent": "DXQ4zwNI9a",
+                  "nodes": [],
+                  "linkedNodes": {}
+                },
+                "k0oiTHycFZ": {
+                  "type": {
+                    "resolvedName": "Container"
+                  },
+                  "displayName": "Container",
+                  "isCanvas": true,
+                  "props": {
+                    "flexDirection": "row",
+                    "alignItems": "stretch",
+                    "justifyContent": "flex-start",
+                    "width": "100%",
+                    "height": "auto",
+                    "padding": [
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "minWidth": "48px",
+                    "minHeight": "unset",
+                    "maxWidth": "unset",
+                    "maxHeight": "unset",
+                    "gap": 16,
+                    "background": {
+                      "r": 0,
+                      "g": 0,
+                      "b": 0,
+                      "a": 0
+                    },
+                    "color": "inherit",
+                    "mobileBehavior": "column",
+                    "emphasis": "none",
+                    "tone": "neutral",
+                    "customStyles": {}
+                  },
+                  "custom": {},
+                  "hidden": false,
+                  "parent": "ROOT",
+                  "nodes": [
+                    "AghY3qub0J",
+                    "8zSwGKqcCS"
+                  ],
+                  "linkedNodes": {}
+                },
+                "AghY3qub0J": {
+                  "type": {
+                    "resolvedName": "Container"
+                  },
+                  "displayName": "Container",
+                  "isCanvas": true,
+                  "props": {
+                    "flexDirection": "column",
+                    "alignItems": "stretch",
+                    "justifyContent": "flex-start",
+                    "width": "100%",
+                    "height": "auto",
+                    "padding": [
+                      16,
+                      16,
+                      16,
+                      16
+                    ],
+                    "minWidth": "48px",
+                    "minHeight": "unset",
+                    "maxWidth": "unset",
+                    "maxHeight": "unset",
+                    "gap": 8,
+                    "background": {
+                      "r": 0,
+                      "g": 0,
+                      "b": 0,
+                      "a": 0
+                    },
+                    "color": "inherit",
+                    "mobileBehavior": "column",
+                    "emphasis": "strong",
+                    "tone": "neutral",
+                    "customStyles": {}
+                  },
+                  "custom": {},
+                  "hidden": false,
+                  "parent": "k0oiTHycFZ",
+                  "nodes": [
+                    "BI3kl5NxRs",
+                    "a9sCTvE62o"
+                  ],
+                  "linkedNodes": {}
+                },
+                "BI3kl5NxRs": {
+                  "type": {
+                    "resolvedName": "Text"
+                  },
+                  "displayName": "Text",
+                  "isCanvas": false,
+                  "props": {
+                    "content": "Languages",
+                    "variant": "label",
+                    "tone": "muted",
+                    "alignment": "left",
+                    "customStyles": {}
+                  },
+                  "custom": {},
+                  "hidden": false,
+                  "parent": "AghY3qub0J",
+                  "nodes": [],
+                  "linkedNodes": {}
+                },
+                "a9sCTvE62o": {
+                  "type": {
+                    "resolvedName": "DynamicWidget"
+                  },
+                  "displayName": "DynamicWidget",
+                  "isCanvas": false,
+                  "props": {
+                    "flexDirection": "column",
+                    "alignItems": "stretch",
+                    "justifyContent": "flex-start",
+                    "padding": [
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "background": {
+                      "r": 245,
+                      "g": 245,
+                      "b": 245,
+                      "a": 0
+                    },
+                    "color": "inherit",
+                    "width": "100%",
+                    "height": "auto",
+                    "minWidth": "48px",
+                    "minHeight": "48px",
+                    "maxWidth": "unset",
+                    "maxHeight": "unset",
+                    "showLabel": false,
+                    "collapsible": false,
+                    "collapsedByDefault": false,
+                    "id": "NODE_ai-node-26",
+                    "index": 0
+                  },
+                  "custom": {},
+                  "hidden": false,
+                  "parent": "AghY3qub0J",
+                  "nodes": [],
+                  "linkedNodes": {}
+                },
+                "8zSwGKqcCS": {
+                  "type": {
+                    "resolvedName": "Container"
+                  },
+                  "displayName": "Container",
+                  "isCanvas": true,
+                  "props": {
+                    "flexDirection": "column",
+                    "alignItems": "stretch",
+                    "justifyContent": "flex-start",
+                    "width": "100%",
+                    "height": "auto",
+                    "padding": [
+                      16,
+                      16,
+                      16,
+                      16
+                    ],
+                    "minWidth": "48px",
+                    "minHeight": "unset",
+                    "maxWidth": "unset",
+                    "maxHeight": "unset",
+                    "gap": 8,
+                    "background": {
+                      "r": 0,
+                      "g": 0,
+                      "b": 0,
+                      "a": 0
+                    },
+                    "color": "inherit",
+                    "mobileBehavior": "column",
+                    "emphasis": "strong",
+                    "tone": "neutral",
+                    "customStyles": {}
+                  },
+                  "custom": {},
+                  "hidden": false,
+                  "parent": "k0oiTHycFZ",
+                  "nodes": [
+                    "Jt0ZFWmclv",
+                    "WeIgbafhlo"
+                  ],
+                  "linkedNodes": {}
+                },
+                "Jt0ZFWmclv": {
+                  "type": {
+                    "resolvedName": "Text"
+                  },
+                  "displayName": "Text",
+                  "isCanvas": false,
+                  "props": {
+                    "content": "Top contributors",
+                    "variant": "label",
+                    "tone": "muted",
+                    "alignment": "left",
+                    "customStyles": {}
+                  },
+                  "custom": {},
+                  "hidden": false,
+                  "parent": "8zSwGKqcCS",
+                  "nodes": [],
+                  "linkedNodes": {}
+                },
+                "WeIgbafhlo": {
+                  "type": {
+                    "resolvedName": "DynamicWidget"
+                  },
+                  "displayName": "DynamicWidget",
+                  "isCanvas": false,
+                  "props": {
+                    "flexDirection": "column",
+                    "alignItems": "stretch",
+                    "justifyContent": "flex-start",
+                    "padding": [
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "background": {
+                      "r": 245,
+                      "g": 245,
+                      "b": 245,
+                      "a": 0
+                    },
+                    "color": "inherit",
+                    "width": "100%",
+                    "height": "auto",
+                    "minWidth": "48px",
+                    "minHeight": "48px",
+                    "maxWidth": "unset",
+                    "maxHeight": "unset",
+                    "showLabel": false,
+                    "collapsible": false,
+                    "collapsedByDefault": false,
+                    "id": "NODE_ai-node-27",
+                    "index": 0
+                  },
+                  "custom": {},
+                  "hidden": false,
+                  "parent": "8zSwGKqcCS",
+                  "nodes": [],
+                  "linkedNodes": {}
+                }
+              }
+            },
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "Route",
+            "dataType": "{\"class\":\"StringType\"}",
+            "data": "",
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "Radio Group",
+            "dataType": "{\"class\":\"StringType\"}",
+            "data": "",
+            "visible": false
+          },
+          {
+            "socketType": "in",
+            "name": "Layout",
+            "dataType": "{\"class\":\"WidgetLayoutType\"}",
+            "data": {
+              "flexDirection": "column",
+              "alignItems": "flex-start",
+              "justifyContent": "flex-start",
+              "width": "100%",
+              "height": "auto",
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "minWidth": "80px",
+              "minHeight": "80px",
+              "maxWidth": "unset",
+              "maxHeight": "unset",
+              "gap": 0,
+              "background": {
+                "r": 35.999999999999986,
+                "g": 50.399999999999885,
+                "b": 102.6,
+                "a": 0.2
+              },
+              "color": "inherit",
+              "mobileBehavior": "row",
+              "customStyles": {}
+            }
+          },
+          {
+            "socketType": "in",
+            "name": "Text Field",
+            "dataType": "{\"class\":\"DeferredReactType\"}"
+          },
+          {
+            "socketType": "in",
+            "name": "Text Field visible",
+            "dataType": "{\"class\":\"BooleanType\"}",
+            "data": true,
+            "visible": false,
+            "dependentSocketName": "Text Field"
+          },
+          {
+            "socketType": "in",
+            "name": "Text Field layout",
+            "dataType": "{\"class\":\"WidgetLayoutType\"}",
+            "data": {
+              "flexDirection": "column",
+              "alignItems": "flex-start",
+              "justifyContent": "flex-start",
+              "width": "100%",
+              "height": "auto",
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "minWidth": "80px",
+              "minHeight": "80px",
+              "maxWidth": "unset",
+              "maxHeight": "unset",
+              "gap": 0,
+              "background": {
+                "r": 35.999999999999986,
+                "g": 50.399999999999885,
+                "b": 102.6,
+                "a": 0.2
+              },
+              "color": "inherit",
+              "mobileBehavior": "row",
+              "customStyles": {}
+            },
+            "visible": false,
+            "dependentSocketName": "Text Field"
+          },
+          {
+            "socketType": "in",
+            "name": "Slider",
+            "dataType": "{\"class\":\"DeferredReactType\"}"
+          },
+          {
+            "socketType": "in",
+            "name": "Slider visible",
+            "dataType": "{\"class\":\"BooleanType\"}",
+            "data": true,
+            "visible": false,
+            "dependentSocketName": "Slider"
+          },
+          {
+            "socketType": "in",
+            "name": "Slider layout",
+            "dataType": "{\"class\":\"WidgetLayoutType\"}",
+            "data": {
+              "flexDirection": "column",
+              "alignItems": "flex-start",
+              "justifyContent": "flex-start",
+              "width": "100%",
+              "height": "auto",
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "minWidth": "80px",
+              "minHeight": "80px",
+              "maxWidth": "unset",
+              "maxHeight": "unset",
+              "gap": 0,
+              "background": {
+                "r": 35.999999999999986,
+                "g": 50.399999999999885,
+                "b": 102.6,
+                "a": 0.2
+              },
+              "color": "inherit",
+              "mobileBehavior": "row",
+              "customStyles": {}
+            },
+            "visible": false,
+            "dependentSocketName": "Slider"
+          },
+          {
+            "socketType": "in",
+            "name": "Button",
+            "dataType": "{\"class\":\"DeferredReactType\"}"
+          },
+          {
+            "socketType": "in",
+            "name": "Button visible",
+            "dataType": "{\"class\":\"BooleanType\"}",
+            "data": true,
+            "visible": false,
+            "dependentSocketName": "Button"
+          },
+          {
+            "socketType": "in",
+            "name": "Button layout",
+            "dataType": "{\"class\":\"WidgetLayoutType\"}",
+            "data": {
+              "flexDirection": "column",
+              "alignItems": "flex-start",
+              "justifyContent": "flex-start",
+              "width": "100%",
+              "height": "auto",
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "minWidth": "80px",
+              "minHeight": "80px",
+              "maxWidth": "unset",
+              "maxHeight": "unset",
+              "gap": 0,
+              "background": {
+                "r": 35.999999999999986,
+                "g": 50.399999999999885,
+                "b": 102.6,
+                "a": 0.2
+              },
+              "color": "inherit",
+              "mobileBehavior": "row",
+              "customStyles": {}
+            },
+            "visible": false,
+            "dependentSocketName": "Button"
+          },
+          {
+            "socketType": "in",
+            "name": "Dynamic text",
+            "dataType": "{\"class\":\"DeferredReactType\"}"
+          },
+          {
+            "socketType": "in",
+            "name": "Dynamic text visible",
+            "dataType": "{\"class\":\"BooleanType\"}",
+            "data": true,
+            "visible": false,
+            "dependentSocketName": "Dynamic text"
+          },
+          {
+            "socketType": "in",
+            "name": "Dynamic text layout",
+            "dataType": "{\"class\":\"WidgetLayoutType\"}",
+            "data": {
+              "flexDirection": "column",
+              "alignItems": "flex-start",
+              "justifyContent": "flex-start",
+              "width": "100%",
+              "height": "auto",
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "minWidth": "80px",
+              "minHeight": "80px",
+              "maxWidth": "unset",
+              "maxHeight": "unset",
+              "gap": 0,
+              "background": {
+                "r": 35.999999999999986,
+                "g": 50.399999999999885,
+                "b": 102.6,
+                "a": 0.2
+              },
+              "color": "inherit",
+              "mobileBehavior": "row",
+              "customStyles": {}
+            },
+            "visible": false,
+            "dependentSocketName": "Dynamic text"
+          },
+          {
+            "socketType": "in",
+            "name": "Dynamic text 2",
+            "dataType": "{\"class\":\"DeferredReactType\"}"
+          },
+          {
+            "socketType": "in",
+            "name": "Dynamic text 2 visible",
+            "dataType": "{\"class\":\"BooleanType\"}",
+            "data": true,
+            "visible": false,
+            "dependentSocketName": "Dynamic text 2"
+          },
+          {
+            "socketType": "in",
+            "name": "Dynamic text 2 layout",
+            "dataType": "{\"class\":\"WidgetLayoutType\"}",
+            "data": {
+              "flexDirection": "column",
+              "alignItems": "flex-start",
+              "justifyContent": "flex-start",
+              "width": "100%",
+              "height": "auto",
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "minWidth": "80px",
+              "minHeight": "80px",
+              "maxWidth": "unset",
+              "maxHeight": "unset",
+              "gap": 0,
+              "background": {
+                "r": 35.999999999999986,
+                "g": 50.399999999999885,
+                "b": 102.6,
+                "a": 0.2
+              },
+              "color": "inherit",
+              "mobileBehavior": "row",
+              "customStyles": {}
+            },
+            "visible": false,
+            "dependentSocketName": "Dynamic text 2"
+          },
+          {
+            "socketType": "in",
+            "name": "HTML Renderer",
+            "dataType": "{\"class\":\"DeferredReactType\"}"
+          },
+          {
+            "socketType": "in",
+            "name": "HTML Renderer visible",
+            "dataType": "{\"class\":\"BooleanType\"}",
+            "data": true,
+            "visible": false,
+            "dependentSocketName": "HTML Renderer"
+          },
+          {
+            "socketType": "in",
+            "name": "HTML Renderer layout",
+            "dataType": "{\"class\":\"WidgetLayoutType\"}",
+            "data": {
+              "flexDirection": "column",
+              "alignItems": "flex-start",
+              "justifyContent": "flex-start",
+              "width": "100%",
+              "height": "auto",
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "minWidth": "80px",
+              "minHeight": "80px",
+              "maxWidth": "unset",
+              "maxHeight": "unset",
+              "gap": 0,
+              "background": {
+                "r": 35.999999999999986,
+                "g": 50.399999999999885,
+                "b": 102.6,
+                "a": 0.2
+              },
+              "color": "inherit",
+              "mobileBehavior": "row",
+              "customStyles": {}
+            },
+            "visible": false,
+            "dependentSocketName": "HTML Renderer"
+          },
+          {
+            "socketType": "in",
+            "name": "HTML Renderer 2",
+            "dataType": "{\"class\":\"DeferredReactType\"}"
+          },
+          {
+            "socketType": "in",
+            "name": "HTML Renderer 2 visible",
+            "dataType": "{\"class\":\"BooleanType\"}",
+            "data": true,
+            "visible": false,
+            "dependentSocketName": "HTML Renderer 2"
+          },
+          {
+            "socketType": "in",
+            "name": "HTML Renderer 2 layout",
+            "dataType": "{\"class\":\"WidgetLayoutType\"}",
+            "data": {
+              "flexDirection": "column",
+              "alignItems": "flex-start",
+              "justifyContent": "flex-start",
+              "width": "100%",
+              "height": "auto",
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "minWidth": "80px",
+              "minHeight": "80px",
+              "maxWidth": "unset",
+              "maxHeight": "unset",
+              "gap": 0,
+              "background": {
+                "r": 35.999999999999986,
+                "g": 50.399999999999885,
+                "b": 102.6,
+                "a": 0.2
+              },
+              "color": "inherit",
+              "mobileBehavior": "row",
+              "customStyles": {}
+            },
+            "visible": false,
+            "dependentSocketName": "HTML Renderer 2"
+          },
+          {
+            "socketType": "in",
+            "name": "HTML Renderer 3",
+            "dataType": "{\"class\":\"DeferredReactType\"}"
+          },
+          {
+            "socketType": "in",
+            "name": "HTML Renderer 3 visible",
+            "dataType": "{\"class\":\"BooleanType\"}",
+            "data": true,
+            "visible": false,
+            "dependentSocketName": "HTML Renderer 3"
+          },
+          {
+            "socketType": "in",
+            "name": "HTML Renderer 3 layout",
+            "dataType": "{\"class\":\"WidgetLayoutType\"}",
+            "data": {
+              "flexDirection": "column",
+              "alignItems": "flex-start",
+              "justifyContent": "flex-start",
+              "width": "100%",
+              "height": "auto",
+              "padding": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "minWidth": "80px",
+              "minHeight": "80px",
+              "maxWidth": "unset",
+              "maxHeight": "unset",
+              "gap": 0,
+              "background": {
+                "r": 35.999999999999986,
+                "g": 50.399999999999885,
+                "b": 102.6,
+                "a": 0.2
+              },
+              "color": "inherit",
+              "mobileBehavior": "row",
+              "customStyles": {}
+            },
+            "visible": false,
+            "dependentSocketName": "HTML Renderer 3"
+          },
+          {
+            "socketType": "out",
+            "name": "ReactUI",
+            "dataType": "{\"class\":\"DeferredReactType\"}"
+          }
+        ],
+        "updateBehaviour": {
+          "load": true,
+          "update": true,
+          "interval": false
+        }
+      }
+    ],
+    "links": [
+      {
+        "sourceNodeId": "ai-node-3",
+        "sourceSocketName": "Out",
+        "targetNodeId": "ai-node-6",
+        "targetSocketName": "text"
+      },
+      {
+        "sourceNodeId": "ai-node-6",
+        "sourceSocketName": "OutData",
+        "targetNodeId": "ai-node-7",
+        "targetSocketName": "URL"
+      },
+      {
+        "sourceNodeId": "ai-node-5",
+        "sourceSocketName": "Out",
+        "targetNodeId": "ai-node-7",
+        "targetSocketName": "Trigger 1"
+      },
+      {
+        "sourceNodeId": "ai-node-7",
+        "sourceSocketName": "Content",
+        "targetNodeId": "ai-node-8",
+        "targetSocketName": "meta"
+      },
+      {
+        "sourceNodeId": "ai-node-7",
+        "sourceSocketName": "Content",
+        "targetNodeId": "ai-node-10",
+        "targetSocketName": "meta"
+      },
+      {
+        "sourceNodeId": "ai-node-7",
+        "sourceSocketName": "Content",
+        "targetNodeId": "ai-node-12",
+        "targetSocketName": "meta"
+      },
+      {
+        "sourceNodeId": "ai-node-8",
+        "sourceSocketName": "OutData",
+        "targetNodeId": "ai-node-9",
+        "targetSocketName": "URL"
+      },
+      {
+        "sourceNodeId": "ai-node-10",
+        "sourceSocketName": "OutData",
+        "targetNodeId": "ai-node-11",
+        "targetSocketName": "URL"
+      },
+      {
+        "sourceNodeId": "ai-node-12",
+        "sourceSocketName": "OutData",
+        "targetNodeId": "ai-node-13",
+        "targetSocketName": "URL"
+      },
+      {
+        "sourceNodeId": "ai-node-14",
+        "sourceSocketName": "String",
+        "targetNodeId": "ai-node-15",
+        "targetSocketName": "URL"
+      },
+      {
+        "sourceNodeId": "ai-node-7",
+        "sourceSocketName": "Content",
+        "targetNodeId": "ai-node-15",
+        "targetSocketName": "Trigger 1"
+      },
+      {
+        "sourceNodeId": "ai-node-7",
+        "sourceSocketName": "Content",
+        "targetNodeId": "ai-node-16",
+        "targetSocketName": "meta"
+      },
+      {
+        "sourceNodeId": "ai-node-15",
+        "sourceSocketName": "Content",
+        "targetNodeId": "ai-node-16",
+        "targetSocketName": "limit"
+      },
+      {
+        "sourceNodeId": "ai-node-7",
+        "sourceSocketName": "Content",
+        "targetNodeId": "ai-node-18",
+        "targetSocketName": "meta"
+      },
+      {
+        "sourceNodeId": "ai-node-15",
+        "sourceSocketName": "Content",
+        "targetNodeId": "ai-node-18",
+        "targetSocketName": "limit"
+      },
+      {
+        "sourceNodeId": "ai-node-9",
+        "sourceSocketName": "Content",
+        "targetNodeId": "ai-node-20",
+        "targetSocketName": "tree"
+      },
+      {
+        "sourceNodeId": "ai-node-7",
+        "sourceSocketName": "Content",
+        "targetNodeId": "ai-node-20",
+        "targetSocketName": "meta"
+      },
+      {
+        "sourceNodeId": "ai-node-4",
+        "sourceSocketName": "Out",
+        "targetNodeId": "ai-node-20",
+        "targetSocketName": "depth"
+      },
+      {
+        "sourceNodeId": "ai-node-11",
+        "sourceSocketName": "Content",
+        "targetNodeId": "ai-node-21",
+        "targetSocketName": "langs"
+      },
+      {
+        "sourceNodeId": "ai-node-7",
+        "sourceSocketName": "Content",
+        "targetNodeId": "ai-node-21",
+        "targetSocketName": "meta"
+      },
+      {
+        "sourceNodeId": "ai-node-13",
+        "sourceSocketName": "Content",
+        "targetNodeId": "ai-node-22",
+        "targetSocketName": "people"
+      },
+      {
+        "sourceNodeId": "ai-node-7",
+        "sourceSocketName": "Content",
+        "targetNodeId": "ai-node-22",
+        "targetSocketName": "meta"
+      },
+      {
+        "sourceNodeId": "ai-node-23",
+        "sourceSocketName": "NpmPackage",
+        "targetNodeId": "ai-node-24",
+        "targetSocketName": "pele"
+      },
+      {
+        "sourceNodeId": "ai-node-7",
+        "sourceSocketName": "Content",
+        "targetNodeId": "ai-node-24",
+        "targetSocketName": "meta"
+      },
+      {
+        "sourceNodeId": "ai-node-20",
+        "sourceSocketName": "OutData",
+        "targetNodeId": "ai-node-24",
+        "targetSocketName": "structure"
+      },
+      {
+        "sourceNodeId": "ai-node-21",
+        "sourceSocketName": "OutData",
+        "targetNodeId": "ai-node-24",
+        "targetSocketName": "languages"
+      },
+      {
+        "sourceNodeId": "ai-node-22",
+        "sourceSocketName": "OutData",
+        "targetNodeId": "ai-node-24",
+        "targetSocketName": "contributors"
+      },
+      {
+        "sourceNodeId": "ai-node-16",
+        "sourceSocketName": "OutData",
+        "targetNodeId": "ai-node-17",
+        "targetSocketName": "Content"
+      },
+      {
+        "sourceNodeId": "ai-node-18",
+        "sourceSocketName": "OutData",
+        "targetNodeId": "ai-node-19",
+        "targetSocketName": "Content"
+      },
+      {
+        "sourceNodeId": "ai-node-24",
+        "sourceSocketName": "OutData",
+        "targetNodeId": "ai-node-25",
+        "targetSocketName": "Data"
+      },
+      {
+        "sourceNodeId": "ai-node-24",
+        "sourceSocketName": "OutData",
+        "targetNodeId": "ai-node-26",
+        "targetSocketName": "Data"
+      },
+      {
+        "sourceNodeId": "ai-node-24",
+        "sourceSocketName": "OutData",
+        "targetNodeId": "ai-node-27",
+        "targetSocketName": "Data"
+      },
+      {
+        "sourceNodeId": "ai-node-3",
+        "sourceSocketName": "ReactUI",
+        "targetNodeId": "ai-node-28",
+        "targetSocketName": "Text Field"
+      },
+      {
+        "sourceNodeId": "ai-node-4",
+        "sourceSocketName": "ReactUI",
+        "targetNodeId": "ai-node-28",
+        "targetSocketName": "Slider"
+      },
+      {
+        "sourceNodeId": "ai-node-5",
+        "sourceSocketName": "ReactUI",
+        "targetNodeId": "ai-node-28",
+        "targetSocketName": "Button"
+      },
+      {
+        "sourceNodeId": "ai-node-17",
+        "sourceSocketName": "ReactUI",
+        "targetNodeId": "ai-node-28",
+        "targetSocketName": "Dynamic text"
+      },
+      {
+        "sourceNodeId": "ai-node-19",
+        "sourceSocketName": "ReactUI",
+        "targetNodeId": "ai-node-28",
+        "targetSocketName": "Dynamic text 2"
+      },
+      {
+        "sourceNodeId": "ai-node-25",
+        "sourceSocketName": "ReactUI",
+        "targetNodeId": "ai-node-28",
+        "targetSocketName": "HTML Renderer"
+      },
+      {
+        "sourceNodeId": "ai-node-26",
+        "sourceSocketName": "ReactUI",
+        "targetNodeId": "ai-node-28",
+        "targetSocketName": "HTML Renderer 2"
+      },
+      {
+        "sourceNodeId": "ai-node-27",
+        "sourceSocketName": "ReactUI",
+        "targetNodeId": "ai-node-28",
+        "targetSocketName": "HTML Renderer 3"
+      }
+    ],
+    "groups": [
+      {
+        "id": "start-here",
+        "name": "Start here",
+        "color": "#BBC5D4",
+        "nodeIds": [
+          "ai-node-1"
+        ]
+      },
+      {
+        "id": "app-theme",
+        "name": "App theme",
+        "color": "#BBC5D4",
+        "nodeIds": [
+          "ai-node-2"
+        ]
+      },
+      {
+        "id": "1-read-the-inputs",
+        "name": "1. Read the inputs",
+        "color": "#60D2FF",
+        "nodeIds": [
+          "ai-node-3",
+          "ai-node-4",
+          "ai-node-5",
+          "ai-node-6"
+        ]
+      },
+      {
+        "id": "2-ask-github",
+        "name": "2. Ask GitHub",
+        "color": "#E2ABFF",
+        "nodeIds": [
+          "ai-node-7",
+          "ai-node-8",
+          "ai-node-9",
+          "ai-node-10",
+          "ai-node-11",
+          "ai-node-12",
+          "ai-node-13",
+          "ai-node-14",
+          "ai-node-15"
+        ]
+      },
+      {
+        "id": "3-write-the-mermaid-text",
+        "name": "3. Write the Mermaid text",
+        "color": "#FFAE6B",
+        "nodeIds": [
+          "ai-node-16",
+          "ai-node-18",
+          "ai-node-20",
+          "ai-node-21",
+          "ai-node-22"
+        ]
+      },
+      {
+        "id": "4-draw-with-pele",
+        "name": "4. Draw with Pele",
+        "color": "#7DDD9C",
+        "nodeIds": [
+          "ai-node-23",
+          "ai-node-24"
+        ]
+      },
+      {
+        "id": "5-show-the-page",
+        "name": "5. Show the page",
+        "color": "#FF9EC4",
+        "nodeIds": [
+          "ai-node-17",
+          "ai-node-19",
+          "ai-node-25",
+          "ai-node-26",
+          "ai-node-27"
+        ]
+      },
+      {
+        "id": "main-page",
+        "name": "Main page",
+        "color": "#C0B6FF",
+        "nodeIds": [
+          "ai-node-28"
+        ]
+      }
+    ]
+  },
+  "date": "2026-11-21T07:29:37.726Z",
+  "owner": "unknown",
+  "isRemote": false
+}
