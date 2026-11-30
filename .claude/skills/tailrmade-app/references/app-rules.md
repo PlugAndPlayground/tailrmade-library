@@ -27,6 +27,7 @@ Each of these cost a round of trial and error. Follow them unless the app's purp
 ## Mobile
 - Check at 390px and at desktop width, with no sideways overflow.
 - 900px is where the app switches to one view at a time. Rows stack below 600px unless `mobileBehavior` says otherwise.
+- For a form, set every widget's `Label position` to `Left` and give the container that holds them `labelWidth` (px, default 160). Every widget inside, including nested containers and template rows, then uses that label column, so the controls line up. A label moves above its control once the widget is narrower than the label width + 216px (16px gap, 200px control), so a smaller `labelWidth` keeps labels on the left in narrower columns; nested groups indent, so leave room for the deepest one.
 - Use a fixed px width for controls that shouldn't stretch. `width: 100%` in a row shrinks from a 100% basis; `50%` with a `maxWidth` works for a control sharing a row.
 - `maxWidth` and `customStyles` go through `props` in a layout spec. Container `customStyles` take `@media` keys.
 - Set the page width on the root with `"props": {"maxWidth": "md"}`: one of `xs` (444px), `sm` (600), `md` (900), `lg` (1200, the default), `xl` (1536) or `false` (full width). The root centres itself. Don't cap the root's children with px `maxWidth`: the root ignores `align` and stretches its children, so a capped child sits at the left.
