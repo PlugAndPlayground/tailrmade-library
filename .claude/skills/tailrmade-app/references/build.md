@@ -39,7 +39,7 @@ The worked examples in `evals/apps/*/` show a full `ops.json`, `plan.json` and `
   ]
 }
 ```
-It numbers sections in order and replaces all groups. `chain` makes a staircase, for sections that feed each other. `children` puts child sections right of their parent, centred on it. `reserve` keeps room for a draw node's picture. `page` can be a list.
+It numbers sections in order and replaces all groups. `chain` makes a staircase, for sections that feed each other. `children` puts child sections right of their parent, centred on it. `reserve` keeps room for a draw node's picture. A section with one UI template puts its other nodes inside the template's frame and sizes the frame to fit, so give a template a section of its own with just the nodes that make it up. `page` can be a list.
 
 ## What the tools can't do
 | Need | Tools | Do this |

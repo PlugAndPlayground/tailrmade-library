@@ -435,9 +435,8 @@ def merge_dropped(original, baseline, edited):
     return restored
 
 
-def grow(plan_item, by_id, links, x, y):
-    """Places a section's nodes in columns along the data flow. Returns the bottom edge and right edge."""
-    ids = plan_item['nodes']
+def columns(ids, by_id, links, x, y, reserve, row_gap=80, column_gap=140):
+    """Places nodes in columns along the data flow, from x, y. Returns the bottom edge and right edge."""
     column = {i: 0 for i in ids}
     for _ in ids:
         for l in links:
@@ -450,12 +449,35 @@ def grow(plan_item, by_id, links, x, y):
         for i in [i for i in ids if column[i] == c]:
             n = by_id[i]
             n['x'], n['y'] = cx, cy
-            w, h = plan_item.get('reserve', {}).get(i, (n.get('width') or 160, n.get('height') or 100))
+            w, h = reserve.get(i, (n.get('width') or 160, n.get('height') or 100))
             width = max(width, w)
-            cy += h + 80
-        bottom = max(bottom, cy)
-        cx += width + 140
-    return bottom, cx - 140
+            cy += h + row_gap
+        bottom = max(bottom, cy - row_gap)
+        cx += width + column_gap
+    return bottom, cx - column_gap
+
+
+# A UI template is a frame: its parameter block on the left, its UI and outputs on the right.
+# The nodes that make up the template belong inside it, clear of both blocks.
+TEMPLATE_SIDE, TEMPLATE_TOP = 220, 120
+
+
+def grow(plan_item, by_id, links, x, y):
+    """Places a section's nodes in columns along the data flow. Returns the bottom edge and right edge.
+    A section with a UI template puts its other nodes inside the template's frame and sizes the frame to fit."""
+    ids = plan_item['nodes']
+    reserve = plan_item.get('reserve', {})
+    templates = [i for i in ids if by_id[i].get('type') == 'uitemplate']
+    if len(templates) == 1:
+        t = by_id[templates[0]]
+        t['x'], t['y'] = x, y
+        inside = [i for i in ids if i != templates[0]]
+        bottom, right = columns(inside, by_id, links, x + TEMPLATE_SIDE, y + TEMPLATE_TOP, reserve, row_gap=40)
+        t['width'] = max(right + TEMPLATE_SIDE - x, 1000)
+        t['height'] = max(bottom + TEMPLATE_TOP - y, 300)
+        return y + t['height'] + 80, x + t['width']
+    bottom, right = columns(ids, by_id, links, x, y, reserve)
+    return bottom + 80, right
 
 
 def layout(data, plan):
