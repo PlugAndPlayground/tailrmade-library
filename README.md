@@ -29,7 +29,7 @@ This repo includes a [Claude Code](https://claude.com/claude-code) skill, [`tail
 - "Make me an app that tracks how much water I drink"
 - "Explain how `Mood journal.tmapp` works"
 - "Add a dark mode switch to the weather app"
-- "Verify `Bluesky live.tmapp`"
+- "Verify `atproto-bluesky explorer.tmapp`"
 
 The skill builds apps with Tailrmade's own tools rather than writing the file by hand. Then it runs them in the real app: in three themes, at desktop and phone width, pressing every button. It looks at the screenshots and reports PASS or FAIL, along with the risks the app's review will show (network, AI and so on).
 
